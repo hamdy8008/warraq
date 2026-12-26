@@ -1,5 +1,7 @@
 # Warraq
 
+[Live demo](https://warraq-blond.vercel.app) · Sign-in and reader features require a configured MongoDB connection.
+
 A full-stack social media app for book readers. Built with React, Redux Toolkit, Node.js, Express and MongoDB.
 
 ## Features
@@ -77,4 +79,5 @@ All routes except `/auth` need the header `Authorization: Bearer <token>`.
 | PATCH | /notifications/:id/read, /notifications/read-all | mark as read |
 | GET, POST | /chats | my chats, open a chat |
 | GET, POST | /chats/:id/messages | read or send messages |
+
 
