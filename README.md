@@ -14,33 +14,46 @@ A full-stack social media app for book readers. Built with React, Redux Toolkit,
 - Search in users, posts and tags
 - Dark mode saved in localStorage, responsive design
 
-## How to run
+## Technology
 
-You need Node.js and MongoDB running on your computer.
+React 18, React Router and Redux Toolkit handle navigation and state. Axios calls an Express API running on Node.js. Mongoose stores readers, posts, messages and images in MongoDB. Authentication uses bcrypt and signed JWTs.
 
-1. Backend: open a terminal in the `backend` folder
+## Run locally
 
-```
-npm install
-copy .env.example .env
-npm run seed
+Install Node.js 22 or 24 and start MongoDB. From the project root, run these commands in PowerShell.
+
+~~~powershell
+cd backend
+npm ci
+Copy-Item .env.example .env
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+~~~
+
+Paste the generated value into SECRET_KEY in backend/.env. Set localdb to a dedicated local database, for example mongodb://127.0.0.1:27017/warraq_demo. Leave email settings empty to skip test emails.
+
+Run npm start in backend. In a second terminal from the root, run the following commands.
+
+~~~powershell
+cd frontend
+npm ci
 npm start
-```
+~~~
 
-Open `.env` and change `SECRET_KEY`. `npm run seed` adds test data, and it **deletes** any old data in the `warraq` database.
+Open [Warraq locally](http://localhost:3000) and register. The API listens on port 4000. Windows users can also use run.bat after configuration.
 
-2. Frontend: open another terminal in the `frontend` folder
+**Optional demo data** — Running npm run seed in backend deletes existing reader and activity records in the configured local Warraq database. Use only a disposable database. The sample login is nour@test.com with password 123456.
 
-```
-npm install
-npm start
-```
+## Deploy to Vercel
 
-On Windows, after creating `.env`, you can double click `run.bat` instead of the other commands. It does the same steps.
+Import the repository at its root with the Other preset. The included vercel.json builds frontend/build and routes /api requests to api/index.js. Run npm run build --prefix frontend locally to check the production bundle.
 
-3. Open http://localhost:3000 and login with `nour@test.com` and password `123456` (also `karim@test.com` and `salma@test.com`).
+Configure MONGODB_URI for a hosted MongoDB database accessible to the function and SECRET_KEY with a fresh random value in Vercel project settings. Keep these server variables private. Redeploy after changing them. Register new users on the deployed site. Local demo accounts are separate.
 
-To test the welcome email, create a free account on https://ethereal.email and put its username and password in `EMAIL_USER` and `EMAIL_PASS`.
+Check registration, login, profile image upload, post creation and editing, likes, comments, search, shelf changes, notifications and chat with a second account. Reload a profile URL and check that the page and images persist. Delete the test post and sign out.
+
+## Limitations
+
+Uploads accept PNG, JPEG and WebP up to 2 MiB. Uploaded images are accessible by URL and remain in MongoDB after their post is deleted. Welcome messages use an optional Ethereal test inbox. The development server can report Webpack output-path warnings.
 
 ## API
 
@@ -64,3 +77,4 @@ All routes except `/auth` need the header `Authorization: Bearer <token>`.
 | PATCH | /notifications/:id/read, /notifications/read-all | mark as read |
 | GET, POST | /chats | my chats, open a chat |
 | GET, POST | /chats/:id/messages | read or send messages |
+
