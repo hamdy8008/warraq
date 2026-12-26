@@ -26,6 +26,7 @@ app.use(cors()); // allow the React app (port 3000) to call this server
 app.use(express.json()); // read JSON from the request body
 app.use(logger);
 // make the uploaded images available, like: http://localhost:4000/uploads/x.png
+app.get("/uploads/:id", require("./middlewares/upload").readImage);
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // public routes
@@ -47,11 +48,10 @@ app.use((req, res) => {
 // the error handler must be the last one
 app.use(errorHandler);
 
-const PORT = process.env.PORT || 4000;
+module.exports = app;
+if (require.main === module) {
+  const port = process.env.PORT || 4000;
+  connectDB().then(() => app.listen(port, () => console.log("Listening on", port)))
+    .catch(() => { console.error("Database connection failed"); process.exitCode = 1; });
+}
 
-// connect to the database first, then start the server
-connectDB().then(() => {
-  app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
-  });
-});

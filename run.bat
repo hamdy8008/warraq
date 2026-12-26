@@ -21,14 +21,6 @@ if not exist node_modules (
   if errorlevel 1 goto failed
 )
 
-rem add the test data one time only, because seed deletes the old data
-if not exist .seeded (
-  echo Adding test data...
-  call npm run seed
-  if errorlevel 1 goto nodb
-  echo done> .seeded
-)
-
 cd /d "%~dp0frontend"
 if not exist node_modules (
   echo Installing frontend packages...
@@ -53,3 +45,4 @@ echo.
 echo npm install failed. Read the error above.
 pause
 exit /b 1
+

@@ -1,5 +1,5 @@
 // the link of the backend, written once so it is easy to change
-export const API = "http://localhost:4000";
+export const API = process.env.NODE_ENV === "production" ? "/api" : "http://localhost:4000";
 
 // every protected request must send the token in the headers
 export const authConfig = () => {
@@ -24,3 +24,4 @@ export const showDate = (date) => {
     minute: "2-digit",
   });
 };
+

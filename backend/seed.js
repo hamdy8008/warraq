@@ -15,6 +15,7 @@ const Chat = require("./models/Chat");
 const Message = require("./models/Message");
 
 const seed = async () => {
+  if (process.env.MONGODB_URI || !/^mongodb:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/warraq[\w-]*$/.test(process.env.localdb)) throw new Error("Use a local warraq demo database only");
   await connectDB();
 
   // empty all the collections
@@ -84,3 +85,4 @@ const seed = async () => {
 };
 
 seed();
+
